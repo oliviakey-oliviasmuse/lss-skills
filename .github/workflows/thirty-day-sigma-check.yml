@@ -1,0 +1,30 @@
+name: Thirty-day Six Sigma check
+
+on:
+  schedule:
+    # GitHub cron has no 30-day interval. The 1st of each month is the reminder.
+    - cron: "0 14 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the calculator tests
+        id: tests
+        run: python -m pytest checking-six-sigma/scripts/test_sigma_check.py -q
+      - name: Open the 30-day reminder
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.tests.outcome }}
+        run: |
+          gh issue create --title "30-day Six Sigma check ($RESULT)" --body "Monthly check of checking-six-sigma. Pytest outcome: $RESULT. The calculator is working when python checking-six-sigma/scripts/sigma_check.py --self-test prints sigma 6.0, dpmo 3.4, and unshifted_sigma 4.5. Close this issue after you have looked at the run."
