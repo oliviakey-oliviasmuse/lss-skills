@@ -15,9 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Install Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install -r requirements.txt
       - name: Run the calculator tests
         id: tests
         run: python -m pytest checking-six-sigma/scripts/test_sigma_check.py -q
@@ -27,4 +30,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ steps.tests.outcome }}
         run: |
-          gh issue create --title "30-day Six Sigma check ($RESULT)" --body "Monthly check of checking-six-sigma. Pytest outcome: $RESULT. The calculator is working when python checking-six-sigma/scripts/sigma_check.py --self-test prints sigma 6.0, dpmo 3.4, and unshifted_sigma 4.5. Close this issue after you have looked at the run."
+          gh issue create --title "30-day Six Sigma check ($RESULT)" --body "Monthly check of checking-six-sigma. Python 3.12 was installed, then pytest from requirements.txt, then the calculator tests. Pytest outcome: $RESULT. The calculator is working when python checking-six-sigma/scripts/sigma_check.py --self-test prints sigma 6.0, dpmo 3.4, and unshifted_sigma 4.5. Close this issue after you have looked at the run."

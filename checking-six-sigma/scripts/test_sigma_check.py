@@ -130,6 +130,19 @@ def test_zero_defects_on_a_short_span_sends_no_sigma():
     assert "no defects" in " ".join(payload["reasons"])
 
 
+def test_monthly_workflow_installs_python_and_pytest():
+    root = Path(__file__).resolve().parents[2]
+    workflow = (root / ".github" / "workflows" / "thirty-day-sigma-check.yml").read_text(
+        encoding="utf-8"
+    )
+    requirements = (root / "requirements.txt").read_text(encoding="utf-8")
+    assert "actions/setup-python@v5" in workflow
+    assert 'python-version: "3.12"' in workflow
+    assert "python -m pip install -r requirements.txt" in workflow
+    assert "python -m pytest checking-six-sigma/scripts/test_sigma_check.py" in workflow
+    assert any(line.startswith("pytest") for line in requirements.splitlines())
+
+
 def test_zero_defects_on_a_full_week_still_sends_no_sigma():
     code, payload = run(
         [
