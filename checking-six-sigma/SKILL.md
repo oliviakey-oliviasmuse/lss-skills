@@ -1,6 +1,6 @@
 ---
 name: checking-six-sigma
-description: Use when a production count is about to be reported as a Six Sigma result, when a control chart or a three-sigma limit is treated as that result, when someone says to skip the 1.5 shift, or when zero defects or a span under seven days is about to be sent as a pass.
+description: Python 3.11 or newer must be installed before downloading this skill. Use when a production count is about to be reported as a Six Sigma result, when a control chart or a three-sigma limit is treated as that result, when someone says to skip the 1.5 shift, or when zero defects or a span under seven days is about to be sent as a pass.
 ---
 
 # Checking Six Sigma
@@ -40,6 +40,7 @@ python checking-six-sigma/scripts/sigma_check.py --units <n> --opportunities-per
 
 The calculator will not score a record until all of these exist:
 
+- Python 3.11 or newer is installed before this skill is downloaded. Without Python, the calculator cannot run.
 - The unit, the defect, and the opportunities on each unit are defined. Opportunities per unit is a fixed whole number agreed before counting. It is 1 when a unit can fail in only one way.
 - A record logs every unit and every defect for one continuous span of at least seven days, or the organization's longer window.
 - The record shows the start, the end, and the source.

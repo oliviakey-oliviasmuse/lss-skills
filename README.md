@@ -1,5 +1,7 @@
 # Six Sigma check-in
 
+**Python 3.11 or newer is required before you download this skill.** The calculator does not run without it.
+
 This repository holds the check that has to pass before a count is reported as Six Sigma.
 
 The calculator is `checking-six-sigma/scripts/sigma_check.py`. The skill that tells an agent to use it, and nothing else, is `checking-six-sigma/SKILL.md`.

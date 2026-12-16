@@ -1,6 +1,6 @@
 ---
 name: verify-sigma-check
-description: Use when checking that the Six Sigma calculator still accepts only a 6.0 result, from the command line, before or after a change to checking-six-sigma.
+description: Python 3.11 or newer must be installed before downloading this skill. Use when checking that the Six Sigma calculator still accepts only a 6.0 result, from the command line, before or after a change to checking-six-sigma.
 ---
 
 # Verify the Six Sigma calculator
